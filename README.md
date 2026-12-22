@@ -1,5 +1,3 @@
-# Menulis README.md lengkap dan siap di-push ke GitHub
-@'
 # URL Shortener & Analytics API
 
 RESTful API pemendek URL (Modular Monolith) yang dibangun dengan **Python 3.14**, **FastAPI**, **SQLAlchemy 2.0**, **MySQL**, dan **Redis**. Dilengkapi autentikasi JWT dengan rotasi refresh token, caching redirect, rate limiting, serta analitik klik secara asinkron.
@@ -145,4 +143,3 @@ uv run pytest tests/unit tests/functional -v
 # Jalankan integration test (membutuhkan Docker)
 uv run pytest tests/integration -v
 ```
-'@ | Set-Content -Path "README.md" -Encoding UTF8
