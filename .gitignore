@@ -1,0 +1,16 @@
+# Lingkungan virtual dan cache Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# File konfigurasi rahasia
+.env
+
+# File editor dan sistem operasi
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+CONTEXT.md

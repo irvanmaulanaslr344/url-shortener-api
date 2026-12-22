@@ -1,0 +1,35 @@
+[project]
+name = "url-shortener"
+version = "0.1.0"
+description = "Add your description here"
+authors = [
+    { name = "irvan", email = "irvanmaulanaslr344@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "alembic>=1.20.1",
+    "email-validator>=2.4.0",
+    "fastapi>=0.168.4",
+    "pwdlib[argon2]>=0.4.2",
+    "pydantic-settings>=2.16.4",
+    "pyjwt>=2.15.1",
+    "pymysql>=1.2.4",
+    "redis>=8.2.1",
+    "sqlalchemy>=2.1.10",
+    "uvicorn>=0.58.0",
+]
+
+[project.scripts]
+url-shortener = "url_shortener:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "testcontainers>=4.15.0",
+]

@@ -1,0 +1,55 @@
+services:
+  # Layanan database MySQL 8.4 hanya di jaringan internal Docker
+  mysql:
+    image: mysql:8.4
+    container_name: url-shortener-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: url_shortener_db
+    volumes:
+      - data_mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-prootpassword"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # Layanan cache Redis 7 hanya di jaringan internal Docker
+  redis:
+    image: redis:7-alpine
+    container_name: url-shortener-redis
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  # Layanan utama REST API FastAPI
+  api:
+    build: .
+    container_name: url-shortener-api
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      NAMA_APLIKASI: URL Shortener & Analytics API
+      BASE_URL: http://localhost:8000
+      DATABASE_URL: mysql+pymysql://root:rootpassword@mysql:3306/url_shortener_db
+      REDIS_URL: redis://redis:6379/0
+      REDIS_CACHE_TTL_DETIK: 3600
+      JWT_SECRET_KEY: ganti-kunci-rahasia-production-minimal-32-karakter
+      JWT_ALGORITHM: HS256
+      ACCESS_TOKEN_EXPIRE_MENIT: 15
+      REFRESH_TOKEN_EXPIRE_HARI: 7
+      RATE_LIMIT_MAKS_REQUEST: 10
+      RATE_LIMIT_JENDELA_DETIK: 60
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+volumes:
+  data_mysql:
